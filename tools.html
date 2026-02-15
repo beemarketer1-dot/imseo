@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image SEO Pro | Boost Your Rankings</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="static/css/style.css?v=5.0">
+    <link rel="stylesheet" href="static/css/mobile.css?v=5.0">
+    <link rel="stylesheet" href="static/css/dropdown.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <!-- JSZip for Bulk Download -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+
+<body>
+
+    <!-- ==================== DASHBOARD APP ==================== -->
+    <div id="dashboard-app" class="dashboard-container">
+
+        <!-- Sidebar -->
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fa-solid fa-layer-group"></i> <span>SEOImg</span>
+                </div>
+
+            </div>
+
+            <nav class="sidebar-menu">
+                <div class="menu-label">Tools</div>
+                <a href="#" class="nav-item active" data-view="editor">
+                    <i class="fa-solid fa-images"></i> <span>Editor</span>
+                </a>
+                <a href="#" class="nav-item" data-view="analyzer">
+                    <i class="fa-solid fa-magnifying-glass"></i> <span>Analyzer</span>
+                </a>
+
+
+                <a href="#" class="nav-item" data-view="converter">
+                    <i class="fa-solid fa-file-image"></i> <span>WebP Converter</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=06b6d4&color=fff" alt="User">
+                        <span class="status-dot"></span>
+                    </div>
+                    <div class="user-info">
+                        <h4>Admin User</h4>
+                        <span class="plan-badge">Pro</span>
+                    </div>
+
+                </div>
+            </div>
+            <button id="sidebar-toggle" class="sidebar-toggle">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Top Bar -->
+            <!-- Top Bar Removed -->
+
+            <!-- VIEWS CONTAINER -->
+
+            <!-- 1. EDITOR VIEW -->
+            <div id="view-editor" class="view-section">
+                <!-- Ad Banner (Moved here) -->
+                <div class="ad-banner-header">
+                    <div class="ad-content">
+                        <span class="ad-badge">OFFER</span>
+                        <span class="ad-text">Get <strong>50% OFF</strong> on Pro Plan - Limited Time Only!</span>
+                        <a href="#" class="ad-cta">Claim Now <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Upload Area -->
+                <div class="upload-zone" id="upload-zone">
+                    <div class="upload-content">
+                        <div class="icon-wrapper">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                        </div>
+                        <h3>Drag & Drop images here</h3>
+                        <p>or <span class="text-highlight">browse files</span> from your computer</p>
+                        <span class="file-types">JPG, PNG, WEBP, AVIF supported</span>
+                    </div>
+                    <input type="file" id="file-input" multiple hidden>
+                </div>
+
+                <!-- Image List -->
+                <div class="image-list-container">
+                    <div class="section-header">
+                        <h2>Recent Uploads</h2>
+                        <div class="filter-options">
+                            <button id="btn-view-list" class="icon-btn active"><i class="fa-solid fa-list"></i></button>
+                            <button id="btn-view-grid" class="icon-btn"><i class="fa-solid fa-border-all"></i></button>
+                        </div>
+                    </div>
+                    <div id="image-list" class="image-grid"></div>
+                </div>
+            </div>
+
+            <!-- 2. ANALYZER VIEW -->
+            <div id="view-analyzer" class="view-section hidden">
+                <!-- Ad Banner (Duplicated) -->
+                <div class="ad-banner-header analyzer-banner">
+                    <div class="ad-content">
+                        <span class="ad-badge">NEW</span>
+                        <span class="ad-text">Unlock <strong>Batch Analysis</strong> & Export Features!</span>
+                        <a href="#" class="ad-cta">Upgrade <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="upload-zone analyzer-upload" id="analyze-upload">
+                    <div class="upload-content">
+                        <div class="icon-wrapper">
+                            <i class="fa-solid fa-microchip"></i>
+                        </div>
+                        <h3>Analyze Image Metadata</h3>
+                        <p>Deep scan for <span class="text-highlight">EXIF</span>, <span
+                                class="text-highlight">XMP</span>, and <span class="text-highlight">IPTC</span> data</p>
+                        <input type="file" id="analyze-input" hidden accept="image/*">
+                    </div>
+                </div>
+
+                <!-- Analyzer Preview Area -->
+                <div id="analyzer-preview-container" class="hidden" style="text-align: center; margin-bottom: 20px;">
+                    <div class="img-thumbnail"
+                        style="height: 300px; max-width: 100%; margin: 0 auto; display: inline-block;">
+                        <img id="analyzer-preview-img" src="" alt="Analysis Preview"
+                            style="height: 100%; object-fit: contain;">
+                    </div>
+                    <br>
+                    <button id="btn-reanalyze" class="btn btn-outline btn-sm" style="margin-top: 10px;">
+                        <i class="fa-solid fa-rotate-right"></i> Analyze Another
+                    </button>
+                </div>
+
+                <div id="metadata-results" class="metadata-container hidden"
+                    style="margin-top:20px; background:rgba(255,255,255,0.05); padding:20px; border-radius:12px; border:1px solid var(--border-color);">
+                    <!-- Results populated by JS -->
+                </div>
+
+                <!-- Mobile Only Report Container -->
+                <div id="mobile-analyzer-report" class="mobile-report-container hidden"></div>
+            </div>
+
+
+            <!-- 3. WEBP CONVERTER VIEW -->
+            <div id="view-converter" class="view-section hidden">
+                <!-- Ad Banner (Converter Specific) -->
+                <div class="ad-banner-header converter-banner">
+                    <div class="ad-content">
+                        <span class="ad-badge">FREE TOOL</span>
+                        <span class="ad-text">Convert <strong>Unlimited</strong> WebP Images to JPEG/PNG</span>
+                        <a href="#" class="ad-cta">Start Now <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="upload-zone converter-upload" id="converter-upload">
+                    <div class="upload-content">
+                        <div class="icon-wrapper">
+                            <i class="fa-solid fa-file-image"></i>
+                        </div>
+                        <h3>Convert WebP to JPEG/PNG</h3>
+                        <p>Drag & Drop WebP images or <span class="text-highlight">browse files</span></p>
+                        <span class="file-types">Only .WEBP files supported</span>
+                    </div>
+                    <input type="file" id="converter-input" multiple hidden accept="image/webp">
+                </div>
+
+                <!-- Converter Controls Removed (Moved to Right Panel) -->
+                <div id="converter-controls" class="hidden"></div>
+
+                <div class="image-list-container" style="margin-top: 30px;">
+                    <div class="section-header"
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h3>Converted Images</h3>
+                        <div class="filter-options">
+                            <button id="btn-converter-list" class="icon-btn"><i class="fa-solid fa-list"></i></button>
+                            <button id="btn-converter-grid" class="icon-btn active"><i
+                                    class="fa-solid fa-border-all"></i></button>
+                        </div>
+                    </div>
+                    <div id="converter-results" class="image-grid">
+                        <!-- Converted images will appear here -->
+                    </div>
+                </div>
+            </div>
+
+
+
+        </main>
+
+        <!-- Right Sidebar (Editor Panel) -->
+        <aside class="right-panel">
+            <button id="right-panel-toggle" class="panel-toggle">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+            <div class="panel-scroll-content">
+                <div class="panel-header">
+                    <h3 id="panel-title"><i class="fa-solid fa-sliders"></i> Image Details</h3>
+                </div>
+
+                <!-- Properties Summary Widget Container -->
+                <div id="properties-summary-container"></div>
+
+                <!-- ANALYZER REPORT CONTAINER (New) -->
+                <div id="analyzer-report" class="hidden">
+                    <!-- Populated by JS -->
+                    <div class="placeholder-text" style="color:var(--text-muted); text-align:center; padding:40px 0;">
+                        <i class="fa-solid fa-chart-pie" style="font-size:3rem; margin-bottom:15px; opacity:0.5;"></i>
+                        <p>Upload an image to see full analysis report here.</p>
+                    </div>
+                </div>
+
+                <div id="editor-tools">
+                    <div class="tabs">
+                        <button class="tab-btn active" data-tab="seo">SEO</button>
+                        <button class="tab-btn" data-tab="exif">EXIF</button>
+                        <button class="tab-btn" data-tab="social">Social</button>
+                        <button class="tab-btn" data-tab="adv">Advanced</button>
+                    </div>
+
+                    <div class="panel-content">
+                        <!-- SEO Tab Content -->
+                        <div id="tab-seo" class="tab-content active">
+                            <div class="form-group">
+                                <label>File Name</label>
+                                <input type="text" id="inp-filename" class="input-field"
+                                    placeholder="seo-friendly-name.jpg">
+                            </div>
+                            <div class="form-group">
+                                <label>Alt Text <span class="badge-mini required">Rec</span></label>
+                                <textarea id="inp-alt" class="textarea-field"
+                                    placeholder="Describe the image..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Title Attribute</label>
+                                <input type="text" id="inp-title" class="input-field" placeholder="Hover tooltip text">
+                            </div>
+
+                            <!-- New Content Fields -->
+                            <div class="form-group">
+                                <label>Caption (Context)</label>
+                                <textarea id="inp-caption" class="textarea-field" style="min-height:60px;"
+                                    placeholder="Visible caption on page..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Description (Long)</label>
+                                <textarea id="inp-description" class="textarea-field" style="min-height:60px;"
+                                    placeholder="Detailed description for search engines..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>IPTC Keywords (Comma separated)</label>
+                                <input type="text" id="inp-keywords" class="input-field"
+                                    placeholder="nature, landscape, photography">
+                            </div>
+
+
+
+
+                        </div>
+
+                        <!-- EXIF Tab Content -->
+                        <div id="tab-exif" class="tab-content hidden">
+                            <div class="form-group">
+                                <label>Author / Creator</label>
+                                <input type="text" id="inp-author" class="input-field" placeholder="Photographer Name">
+                            </div>
+                            <div class="form-group">
+                                <label>Copyright Year</label>
+                                <input type="text" id="inp-copyright" class="input-field" placeholder="© 2026">
+                            </div>
+                            <div class="form-group">
+                                <label>Geo Location (Lat, Long)</label>
+                                <input type="text" id="inp-geo" class="input-field" placeholder="40.7128, -74.0060">
+
+                            </div>
+                            <div class="form-group"
+                                style="margin-bottom:25px; display:flex; align-items:center; justify-content:space-between; background:rgba(255,255,255,0.03); padding:15px; border-radius:12px; border:1px solid var(--border-color);">
+                                <span
+                                    style="font-weight:600; color:var(--text-main); letter-spacing:0.05em; font-family:var(--font-heading);">CAMERA
+                                    SETTINGS</span>
+                                <div class="toggle-wrapper">
+                                    <input type="checkbox" id="chk-camera-options" class="toggle-input">
+                                    <label for="chk-camera-options" class="toggle-label">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div id="camera-options-container" class="hidden">
+                                <div class="form-group">
+                                    <label>Camera Model (Read-only)</label>
+                                    <input type="text" class="input-field disabled" value="Canon EOS R5" disabled>
+                                </div>
+                                <div class="form-group">
+                                    <label>Date Taken</label>
+                                    <input type="text" id="inp-date-taken" class="input-field"
+                                        placeholder="Select Date...">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Social Tab Content -->
+                        <div id="tab-social" class="tab-content hidden">
+                            <div class="form-group">
+                                <label>OG Image Title</label>
+                                <input type="text" id="inp-og-title" class="input-field"
+                                    placeholder="Social Share Title">
+                            </div>
+
+
+                        </div>
+
+                        <!-- Advanced Tab Content -->
+                        <div id="tab-adv" class="tab-content hidden">
+                            <div class="form-group">
+                                <label>Lazy Loading</label>
+                                <select id="inp-lazy" class="input-field">
+                                    <option value="lazy">Lazy (Default)</option>
+                                    <option value="eager">Eager (Above fold)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Schema Markup (JSON-LD)</label>
+                                <textarea id="inp-schema" class="textarea-field"
+                                    style="min-height:150px; font-family:monospace; font-size:0.85rem; color:#a5b4fc;"
+                                    readonly>
+{
+  "@context": "https://schema.org/",
+  "@type": "ImageObject",
+  "contentUrl": "...",
+  "license": "...",
+  "acquireLicensePage": "..."
+}
+                        </textarea>
+                                <small style="color:var(--text-muted);">Auto-generated based on inputs.</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Converter Tools (New) -->
+                <div id="converter-tools" class="hidden">
+                    <div class="progress-container"
+                        style="display: flex; flex-direction: column; align-items: center; margin: 30px 0;">
+                        <div class="circular-progress"
+                            style="position: relative; width: 120px; height: 120px; border-radius: 50%; background: conic-gradient(var(--accent-primary) 0deg, rgba(255,255,255,0.1) 0deg); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 20px rgba(0, 242, 255, 0.1);">
+                            <div class="inner-circle"
+                                style="position: absolute; width: 100px; height: 100px; background: var(--bg-card); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-direction: column;">
+                                <span id="progress-text"
+                                    style="font-size: 1.5rem; font-weight: 700; color: var(--text-main);">0%</span>
+                                <span style="font-size: 0.7rem; color: var(--text-muted);">Completed</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="converter-settings" style="margin-bottom: 20px;">
+
+
+                        <div class="form-group" id="container-quality">
+                            <label style="display: flex; justify-content: space-between;">Quality <span
+                                    id="quality-value">90%</span></label>
+                            <input type="range" id="quality-slider" min="10" max="100" value="90" style="width: 100%;">
+                        </div>
+                    </div>
+
+                </div>
+
+                <div id="converter-footer" class="panel-footer hidden"
+                    style="border-top:1px solid var(--border-color); padding-top:20px; margin-top:auto;">
+                    <button id="btn-panel-convert" class="btn btn-primary full-width" style="margin-bottom:10px;">
+                        <i class="fa-solid fa-gears"></i> Convert Images
+                    </button>
+                    <button id="btn-panel-download" class="btn btn-outline full-width hidden"
+                        style="margin-bottom:10px;">
+                        <i class="fa-solid fa-download"></i> Download
+                    </button>
+                    <button id="btn-panel-download-all" class="btn btn-primary full-width hidden"
+                        style="margin-top: 5px; background: linear-gradient(90deg, #10b981, #3B82F6);">
+                        <i class="fa-solid fa-file-zipper"></i> Download All (ZIP)
+                    </button>
+                </div>
+
+                <div id="editor-footer" class="panel-footer"
+                    style="border-top:1px solid var(--border-color); padding-top:20px; margin-top:auto;">
+                    <div class="form-group">
+                        <label>Export Format</label>
+                        <div class="custom-select-wrapper">
+                            <div class="custom-select">
+                                <div class="custom-select__trigger">
+                                    <span>JPG (Best for Metadata)</span>
+                                    <div class="arrow"></div>
+                                </div>
+                                <div class="custom-options">
+                                    <span class="custom-option selected" data-value="image/jpeg">JPG (Best for
+                                        Metadata)</span>
+                                    <span class="custom-option" data-value="image/webp">WebP (Smaller Size)</span>
+                                    <span class="custom-option" data-value="image/png">PNG (Lossless)</span>
+                                    <span class="custom-option" data-value="original">Keep Original Format</span>
+                                </div>
+                            </div>
+                            <input type="hidden" id="export-format" value="image/jpeg">
+                        </div>
+                    </div>
+                    <button id="btn-save" class="btn btn-outline full-width" style="margin-bottom:10px;">
+                        <i class="fa-solid fa-file-pen"></i> Embed Metadata
+                    </button>
+                    <button id="btn-download" class="btn btn-primary full-width hidden">
+                        <i class="fa-solid fa-download"></i> Download
+                    </button>
+                    <button id="btn-download-all" class="btn btn-primary full-width hidden"
+                        style="margin-top: 15px; background: linear-gradient(90deg, #06B6D4, #3B82F6);">
+                        <i class="fa-solid fa-file-zipper"></i> Download All (ZIP)
+                    </button>
+                </div>
+            </div> <!-- End panel-scroll-content -->
+        </aside>
+
+    </div>
+
+    <!-- ==================== MOBILE BOTTOM NAVIGATION ==================== -->
+    <nav class="mobile-bottom-nav">
+        <a href="#" class="nav-item active" data-view="home">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </a>
+        <a href="#" class="nav-item" data-view="editor">
+            <i class="fa-solid fa-sliders"></i>
+            <span>Editor</span>
+        </a>
+
+        <a href="#" class="nav-item" data-view="analyzer">
+            <i class="fa-solid fa-chart-pie"></i>
+            <span>Analyze</span>
+        </a>
+        <a href="#" class="nav-item" data-view="converter">
+            <i class="fa-solid fa-repeat"></i>
+            <span>Convert</span>
+        </a>
+    </nav>
+
+    <!-- ==================== LOGIN OVERLAY ==================== -->
+    <div id="login-overlay" class="login-overlay hidden">
+        <div class="login-card glass-card">
+            <div class="login-header">
+                <div class="logo-large">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>SEOImg</span>
+                </div>
+                <p>Advanced Image Optimization Suite</p>
+            </div>
+
+            <div class="login-form">
+                <div class="form-group">
+                    <label><i class="fa-solid fa-envelope"></i> Email ID</label>
+                    <input type="email" id="login-email" class="login-input" placeholder="Enter your email">
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fa-solid fa-key"></i> Access Key</label>
+                    <input type="password" id="login-key" class="login-input" placeholder="Enter access key">
+                </div>
+
+                <div class="login-actions">
+                    <button id="btn-login" class="btn-login">
+                        <span>Login</span>
+                        <div class="btn-glow"></div>
+                    </button>
+
+                    <a href="https://wa.me/917994219772?text=I%20need%20an%20access%20key%20for%20SEOImg%20Tool"
+                        target="_blank" class="btn-whatsapp">
+                        <i class="fa-brands fa-whatsapp"></i> Generate Key
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="login-bg-elements">
+            <div class="orb orb-1"></div>
+            <div class="orb orb-2"></div>
+        </div>
+    </div>
+
+    <!-- Preloader -->
+    <div id="preloader"
+        style="position:fixed; top:0; left:0; width:100%; height:100%; background:#0f172a; z-index:99999; display:flex; align-items:center; justify-content:center; transition:opacity 0.5s ease;">
+        <div
+            style="width:50px; height:50px; border:3px solid rgba(255,255,255,0.1); border-top-color:#06b6d4; border-radius:50%; animation:spin 1s linear infinite;">
+        </div>
+        <style>
+            @keyframes spin {
+                to {
+                    transform: rotate(360deg)
+                }
+            }
+        </style>
+    </div>
+
+    <!-- Scripts -->
+    <script src="static/js/piexif.js" defer></script>
+    <script src="static/js/xmp.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr" defer></script>
+    <!-- Modules -->
+    <script src="static/js/modules/ui.js?v=5.1" defer></script>
+    <script src="static/js/modules/editor.js?v=5.1" defer></script>
+    <script src="static/js/modules/analyzer.js?v=5.1" defer></script>
+
+    <script src="static/js/converter.js?v=2.4" defer></script>
+    <script src="static/js/app.js?v=3.2" defer></script>
+    <!-- Login Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const overlay = document.getElementById('login-overlay');
+            const btnLogin = document.getElementById('btn-login');
+            const emailInput = document.getElementById('login-email');
+            const keyInput = document.getElementById('login-key');
+
+            // Simple "Session" check
+            if (!localStorage.getItem('seo_user_logged_in')) {
+                overlay.classList.remove('hidden');
+            }
+
+            btnLogin.addEventListener('click', () => {
+                const email = emailInput.value.trim();
+                const key = keyInput.value.trim();
+
+                if (!email || !key) {
+                    alert('Please enter both Email and Access Key.');
+                    return;
+                }
+
+                // Simple client-side validation (Simulation)
+                // In a real app, this would verify against a backend
+                if (key.length >= 4) {
+                    // Success
+                    btnLogin.innerHTML = '<i class="fa-solid fa-circle-check"></i> Access Granted';
+                    btnLogin.classList.add('success');
+
+                    setTimeout(() => {
+                        overlay.style.opacity = '0';
+                        setTimeout(() => {
+                            overlay.classList.add('hidden');
+                            localStorage.setItem('seo_user_logged_in', 'true');
+                        }, 500);
+                    }, 800);
+                } else {
+                    alert('Invalid Access Key. Please generate a new one.');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

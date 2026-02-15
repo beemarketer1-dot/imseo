@@ -1,0 +1,448 @@
+/* =========================================
+   MOBILE RESPONSIVE DESIGN (Max-Width: 768px)
+   Futuristic UI & Touch Optimization
+   ========================================= */
+
+@media screen and (max-width: 768px) {
+
+    /* Show Mobile Report inside media query */
+    .mobile-report-container {
+        display: block !important;
+    }
+
+    /* --- Layout Restructuring --- */
+    .dashboard-container {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    /* --- Sidebar (Left Navigation) as Off-Canvas Drawer --- */
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: -280px;
+        /* Hidden by default */
+        width: 280px;
+        height: 100vh;
+        z-index: 1000;
+        transition: left 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        box-shadow: 10px 0 30px rgba(0, 0, 0, 0.5);
+        border-right: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .dashboard-container.collapsed-mode .sidebar {
+        left: 0;
+        /* Slide in */
+    }
+
+    /* Sidebar Toggle Button (Move to Top Left Fixed) */
+    .sidebar-toggle {
+        position: fixed;
+        top: 15px;
+        left: 15px;
+        right: auto;
+        transform: none;
+        background: rgba(15, 23, 42, 0.8);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        z-index: 1001;
+        /* Above sidebar */
+    }
+
+    /* --- Right Panel (Tools) as Bottom Sheet / Overlay --- */
+    .right-panel {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        /* Hidden by default */
+        width: 100%;
+        height: 100vh;
+        z-index: 1000;
+        background: rgba(15, 23, 42, 0.95);
+        backdrop-filter: blur(25px);
+        transition: right 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        padding: 0;
+        border-left: none;
+        /* Flex layout for scrolling */
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* Scrollable Area */
+    .panel-scroll-content {
+        flex: 1;
+        overflow-y: auto;
+        height: 100%;
+        padding: 20px;
+        padding-bottom: 120px !important;
+        /* inherited but ensuring */
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .right-panel.closed {
+        right: -100%;
+        /* Ensure it stays hidden */
+    }
+
+    .right-panel:not(.closed) {
+        right: 0;
+        /* Slide in full screen */
+    }
+
+    /* Right Panel Toggle (Floating Action Button) */
+    .panel-toggle {
+        position: fixed;
+        top: auto;
+        bottom: 20px;
+        right: 20px;
+        left: auto;
+        transform: none;
+        width: 56px;
+        height: 56px;
+        background: var(--accent-primary);
+        color: #000;
+        border-radius: 50%;
+        box-shadow: 0 0 20px var(--accent-glow);
+        z-index: 1002;
+        font-size: 1.2rem;
+    }
+
+    .panel-toggle i {
+        transform: rotate(180deg);
+        /* Point left to indicate "Open" */
+    }
+
+    .right-panel:not(.closed) .panel-toggle {
+        top: 15px;
+        right: 15px;
+        bottom: auto;
+        width: 40px;
+        height: 40px;
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+        box-shadow: none;
+    }
+
+    .right-panel:not(.closed) .panel-toggle i {
+        transform: rotate(0deg);
+        /* Point right to indicate "Close" */
+    }
+
+    /* --- Main Content Adjustments --- */
+    .main-content {
+        padding: 80px 20px 120px 20px;
+        /* Increased bottom padding for Nav Bar */
+    }
+
+    .panel-scroll-content {
+        padding-bottom: 120px !important;
+        /* Ensure scrolled content clears the bottom nav */
+    }
+
+    .sidebar {
+        padding-bottom: 100px;
+        /* Sidebar also needs clearance */
+    }
+
+    .top-bar {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+        flex-direction: row;
+        /* Keep row for logo + profile */
+        justify-content: space-between;
+        padding: 10px 5px;
+        margin-bottom: 20px;
+    }
+
+    .header-content {
+        display: none;
+        /* Hide welcome text on mobile to save space */
+    }
+
+    .breadcrumbs {
+        display: none;
+        /* Hide breadcrumbs on mobile */
+    }
+
+    /* Logo Tweaks */
+    .logo-large {
+        font-size: 1.5rem;
+    }
+
+    /* --- App-Like Widget Styling --- */
+    .upload-zone {
+        border-radius: 24px;
+        padding: 30px 20px;
+        background: linear-gradient(145deg, rgba(30, 41, 59, 0.4), rgba(15, 23, 42, 0.6));
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        margin-bottom: 25px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .upload-zone::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 5px;
+        background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+        opacity: 0.8;
+    }
+
+    .analysis-card {
+        border-radius: 20px;
+        background: rgba(15, 23, 42, 0.6);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        margin-bottom: 15px;
+    }
+
+    /* Floating Action Button (FAB) for Save/Convert */
+    .fab-main {
+        position: fixed;
+        bottom: 100px;
+        /* Above nav bar */
+        right: 20px;
+        width: 60px;
+        height: 60px;
+        border-radius: 20px;
+        background: var(--accent-primary);
+        color: #000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        box-shadow: 0 10px 25px var(--accent-glow);
+        z-index: 1001;
+        transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        border: 2px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .fab-main:active {
+        transform: scale(0.9);
+    }
+
+    /* --- Typography & Touch Targets --- */
+    h1 {
+        font-size: 1.5rem;
+        line-height: 1.2;
+    }
+
+    h2 {
+        font-size: 1.3rem;
+    }
+
+    h3 {
+        font-size: 1.1rem;
+    }
+
+    .btn {
+        min-height: 48px;
+        font-size: 0.95rem;
+        width: 100%;
+        /* Full width buttons on mobile usually better */
+        justify-content: center;
+        margin-bottom: 10px;
+    }
+
+    .input-field,
+    .textarea-field {
+        min-height: 48px;
+        font-size: 16px;
+        /* Prevent iOS zoom */
+    }
+
+    /* --- Table / Grid Adjustments for Mobile --- */
+    .image-grid {
+        grid-template-columns: 1fr;
+        /* Stack images */
+    }
+
+    .analysis-card {
+        margin-bottom: 20px;
+    }
+
+    /* Login Overlay Mobile */
+    .login-card {
+        width: 90%;
+        padding: 20px;
+    }
+
+    /* --- Futuristic Widget Styling (Mobile) --- */
+    .glass-card,
+    .upload-zone,
+    .sidebar,
+    .right-panel {
+        background: rgba(15, 23, 42, 0.85);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    }
+
+    /* --- Mobile Vertical Image List (App Menu Style) --- */
+    .image-grid {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 15px !important;
+        grid-template-columns: none !important;
+        /* Override grid */
+    }
+
+    /* Transform Image Card to Horizontal Row */
+    .image-card {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        background: rgba(15, 23, 42, 0.6);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 16px;
+        padding: 10px;
+        gap: 15px;
+        min-height: 80px;
+        width: 100%;
+        /* Ensure full width */
+    }
+
+    .image-card img {
+        width: 60px !important;
+        height: 60px !important;
+        object-fit: cover;
+        border-radius: 12px;
+        margin-bottom: 0 !important;
+        /* Override grid styles */
+    }
+
+    .image-info {
+        flex: 1;
+        text-align: left;
+        display: block !important;
+        /* Ensure visibility */
+    }
+
+    .image-name {
+        font-size: 0.95rem;
+        font-weight: 500;
+        margin-bottom: 4px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 150px;
+        display: block;
+    }
+
+    .image-meta {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        display: block;
+        /* Ensure visibility */
+    }
+
+    /* Hide grid toggle controls on mobile to prevent user switching back */
+    .filter-options {
+        display: none !important;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, var(--accent-secondary), #9d4edd);
+        box-shadow: 0 0 15px rgba(139, 92, 246, 0.4);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .input-field:focus,
+    .textarea-field:focus {
+        background: rgba(6, 182, 212, 0.05);
+        border-color: var(--accent-primary);
+        box-shadow: 0 0 15px rgba(6, 182, 212, 0.2);
+    }
+
+    /* Center Toggles for Mobile specifically if needed - HIDDEN via Bottom Nav in App Mode */
+    .sidebar-toggle,
+    .panel-toggle {
+        display: none !important;
+        /* Replaced by Bottom Nav */
+    }
+
+    /* --- Mobile Bottom Navigation --- */
+    .mobile-bottom-nav {
+        position: fixed;
+        bottom: 20px;
+        left: 20px;
+        right: 20px;
+        height: 70px;
+        background: rgba(15, 23, 42, 0.95);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 35px;
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        z-index: 1002;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .nav-item {
+        color: var(--text-muted);
+        text-decoration: none;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        font-size: 0.7rem;
+        transition: all 0.3s ease;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+    }
+
+    .btn-toggle-editor {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: var(--text-muted);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.2s;
+        margin-left: auto;
+    }
+
+    .btn-toggle-editor:hover,
+    .image-card.selected .btn-toggle-editor {
+        background: var(--accent-primary);
+        color: #000;
+        box-shadow: 0 0 10px var(--accent-glow);
+    }
+
+    .mobile-editor-mount {
+        width: 100%;
+        /* Initially empty */
+    }
+
+    .mobile-editor-mount #editor-tools {
+        padding: 15px 0;
+        animation: fadeIn 0.3s ease;
+    }
+
+    /* Wrap image card content for column layout support */
+    .image-card {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 0 !important;
+    }
+
+    .card-main-row {
+        padding-bottom: 5px;
+    }
+}
